@@ -1,0 +1,1 @@
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).then(r=>{if(r.ok){let x=r.clone();caches.open('kelly-v1').then(c=>c.put('./',x))}return r}).catch(()=>caches.open('kelly-v1').then(c=>c.match('./'))))});
